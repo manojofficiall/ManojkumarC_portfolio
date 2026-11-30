@@ -1298,3 +1298,48 @@ keyframes petalFall {
         transition: none;
     }
 }
+/* DESKTOP + LAPTOP LOADING PAGE FIX */
+
+#portfolio-loader {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    z-index: 999999 !important;
+}
+
+#loading-video {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+.loader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.loading-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Laptop screens */
+@media screen and (min-width: 768px) {
+    #portfolio-loader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #loading-video {
+        object-fit: cover !important;
+    }
+}
