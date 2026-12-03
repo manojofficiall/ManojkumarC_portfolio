@@ -1495,3 +1495,8 @@ keyframes petalFall {
         height: 80px !important;
     }
 }
+/* Remove broken image and old spinner */
+#center-loader-image,
+#center-loader-spinner {
+    display: none !important;
+}
