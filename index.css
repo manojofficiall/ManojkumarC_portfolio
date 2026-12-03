@@ -1441,3 +1441,57 @@ keyframes petalFall {
         height: 80px;
     }
 }
+
+/* FINAL SPINNER FIX */
+#portfolio-loader .loading-content {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: min(280px, 85vw) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 20 !important;
+}
+
+/* Spinner */
+#center-loader-spinner {
+    display: block !important;
+    width: 100px !important;
+    height: 100px !important;
+    margin: 0 auto 22px !important;
+    overflow: visible;
+
+    animation: centerSpinnerRotate 1.2s linear infinite;
+}
+
+@keyframes centerSpinnerRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Restore progress bar */
+#portfolio-loader .loading-bar {
+    display: block !important;
+    width: 100% !important;
+    height: 8px;
+}
+
+#portfolio-loader #loading-percent {
+    display: block !important;
+}
+
+@media (max-width: 767px) {
+    #center-loader-spinner {
+        width: 80px !important;
+        height: 80px !important;
+    }
+}
