@@ -1343,3 +1343,73 @@ keyframes petalFall {
         object-fit: cover !important;
     }
 }
+
+/* KEEP BACKGROUND VIDEO */
+#portfolio-loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 999999;
+}
+
+/* Background video */
+#loading-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Existing overlay */
+.loader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Centre video */
+.loading-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Uploaded loading animation */
+#center-loader-video {
+    display: block;
+    width: min(85vw, 560px);
+    max-height: 30vh;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+/* Hide old tree and loading design */
+.loading-circle,
+.loading-tree,
+.loading-content h1,
+.loading-bar {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    #center-loader-video {
+        width: 90vw;
+        max-height: 25vh;
+    }
+}
