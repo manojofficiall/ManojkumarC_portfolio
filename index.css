@@ -1500,3 +1500,187 @@ keyframes petalFall {
 #center-loader-spinner {
     display: none !important;
 }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f8f7;
+}
+
+/* CONTACT SECTION */
+
+.manoj-contact {
+    min-height: 760px;
+    background: #f8f8f7;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 25px 50px;
+}
+
+.manoj-contact-inner {
+    width: 100%;
+    max-width: 1500px;
+    text-align: center;
+    margin: auto;
+}
+
+/* SMALL LABEL */
+
+.manoj-contact-label {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 100px;
+}
+
+/* HEADING */
+
+.manoj-contact-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    line-height: 1;
+    flex-wrap: wrap;
+}
+
+.mc-bold {
+    font-size: clamp(65px, 9vw, 135px);
+    font-weight: 900;
+    letter-spacing: -7px;
+    color: #111;
+}
+
+.mc-italic {
+    font-family: Georgia, serif;
+    font-size: clamp(65px, 9vw, 135px);
+    font-style: italic;
+    font-weight: normal;
+    letter-spacing: -5px;
+    color: #808080;
+}
+
+/* DESCRIPTION */
+
+.manoj-contact-description {
+    max-width: 620px;
+    margin: 90px auto 40px;
+    color: #777;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* BUTTON */
+
+.manoj-contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    min-width: 220px;
+    padding: 21px 28px;
+    background: #111;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.manoj-contact-button span {
+    font-size: 19px;
+}
+
+.manoj-contact-button:hover {
+    background: #808080;
+    transform: translateY(-4px);
+}
+
+/* SOCIAL LINKS */
+
+.manoj-contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 42px;
+    margin-top: 65px;
+}
+
+.manoj-contact-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.manoj-contact-links a:hover {
+    color: #808080;
+}
+
+/* FOOTER */
+
+.manoj-bottom-footer {
+    background: #111;
+    color: #bdbdbd;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.manoj-bottom-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .manoj-contact {
+        min-height: 680px;
+        padding: 80px 20px 45px;
+    }
+
+    .manoj-contact-label {
+        margin-bottom: 75px;
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .manoj-contact-title {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mc-bold,
+    .mc-italic {
+        font-size: clamp(55px, 13vw, 75px);
+        letter-spacing: -4px;
+    }
+
+    .manoj-contact-description {
+        font-size: 14px;
+        margin: 55px auto 35px;
+    }
+
+    .manoj-contact-links {
+        gap: 25px;
+        margin-top: 55px;
+    }
+
+    .manoj-bottom-footer {
+        padding: 22px 18px;
+        font-size: 9px;
+    }
+}
