@@ -9,6 +9,20 @@
 body{font-family:Inter,system-ui,sans-serif;background:#070b16;color:#f5f1e8;min-height:100vh;overflow-x:hidden}
 #bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 80% 10%,rgba(0,212,255,.20),transparent 60%),radial-gradient(800px 600px at 10% 90%,rgba(255,190,60,.16),transparent 60%),#070b16}
 #stars{position:fixed;inset:0;z-index:-1}
+.planet{position:fixed;right:-140px;top:-120px;width:460px;height:460px;border-radius:50%;z-index:-1;
+background:radial-gradient(circle at 32% 30%,#fff3c4 0%,#ffd97a 22%,#b8860b 48%,#123a4d 78%,#050b16 100%);
+box-shadow:0 0 120px rgba(255,200,80,.45),inset -60px -40px 100px rgba(0,0,0,.75);animation:float 9s ease-in-out infinite}
+.ring{position:fixed;right:-230px;top:52px;width:640px;height:150px;border:3px solid rgba(0,212,255,.55);border-radius:50%;
+transform:rotate(-18deg);z-index:-1;box-shadow:0 0 34px rgba(0,212,255,.35);animation:float 9s ease-in-out infinite}
+.ring2{right:-200px;top:78px;width:580px;height:120px;border-color:rgba(255,217,122,.6)}
+.orb{position:fixed;left:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;z-index:-1;
+background:radial-gradient(circle at 35% 30%,#bffcff,#00b7d4 42%,#06384d 78%,transparent 100%);
+box-shadow:0 0 90px rgba(0,212,255,.4);animation:float 11s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(-22px) rotate(-16deg)}}
+.planet,.orb{animation-name:floaty}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.card{box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);transform:perspective(900px) rotateX(1.2deg)}
+button{box-shadow:0 12px 34px rgba(255,200,80,.35)}
 .wrap{max-width:640px;margin:0 auto;padding:48px 20px 64px}
 .back{color:#ffd97a;text-decoration:none;font-size:13px;letter-spacing:2px}
 h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:28px 0 12px}
@@ -25,7 +39,7 @@ button:hover{background:#ffcf52}
 </style>
 </head>
 <body>
-<div id="bg"></div><canvas id="stars"></canvas>
+<div id="bg"></div><div class="planet"></div><div class="ring"></div><div class="ring ring2"></div><div class="orb"></div><canvas id="stars"></canvas>
 <div class="wrap">
 <a class="back" href="index.html#contact">← BACK TO PORTFOLIO</a>
 <h1>GOT A <span>SUGGESTION?</span></h1>
@@ -54,12 +68,23 @@ button:hover{background:#ffcf52}
 </div>
 </div>
 <script>
-var c=document.getElementById('stars'),x=c.getContext('2d'),s=[];
+var c=document.getElementById('stars'),x=c.getContext('2d'),s=[],pts=[],mx=0,my=0;
 function rs(){c.width=innerWidth;c.height=innerHeight}
 rs();addEventListener('resize',rs);
-for(var i=0;i<160;i++)s.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.0004+.0001});
-(function loop(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,235,190,.85)';
-s.forEach(function(p){p.y-=p.v;if(p.y<0)p.y=1;x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r,0,7);x.fill()});
+addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+for(var i=0;i<220;i++)s.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.3,v:Math.random()*.0005+.0001,g:Math.random()>.5});
+for(var i=0;i<520;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+pts.push({x:Math.sin(ph)*Math.cos(th),y:Math.cos(ph),z:Math.sin(ph)*Math.sin(th)})}
+var a=0;
+(function loop(){a+=.004;x.clearRect(0,0,c.width,c.height);
+s.forEach(function(p){p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle=p.g?'rgba(255,220,150,.9)':'rgba(170,240,255,.85)';
+x.beginPath();x.arc((p.x+mx*.02)*c.width,(p.y+my*.02)*c.height,p.r,0,7);x.fill()});
+var cx=c.width*.82+mx*40,cy=c.height*.24+my*40,R=Math.min(c.width,c.height)*.30;
+pts.forEach(function(p){var ca=Math.cos(a),sa=Math.sin(a);
+var X=p.x*ca-p.z*sa,Z=p.x*sa+p.z*ca,Y=p.y;
+var sc=2.6/(2.6+Z);
+x.fillStyle=Z>0?'rgba(255,217,122,.75)':'rgba(0,212,255,.95)';
+x.beginPath();x.arc(cx+X*R*sc,cy+Y*R*sc,1.5*sc,0,7);x.fill()});
 requestAnimationFrame(loop)})();
 document.getElementById('f').addEventListener('submit',function(e){
 e.preventDefault();
