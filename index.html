@@ -2658,7 +2658,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <script>
 (function(){
-  var layers=[['.hero-photo',26],['.hero-title',14],['.section-small',8],['.about-text',8],['.competency-card',12],['.skill-card',12],['.project',10],['.learning-item',10],['.engagement-grid > *',10],['.hub-card',14],['.manoj-contact-title',14],['.manoj-contact-description',8]];
+  var layers=[[['.hero-title',14],['.section-small',8],['.about-text',8],['.competency-card',12],['.skill-card',12],['.project',10],['.learning-item',10],['.engagement-grid > *',10],['.hub-card',14],['.manoj-contact-title',14],['.manoj-contact-description',8]];
   var els=[];
   layers.forEach(function(pair){document.querySelectorAll(pair[0]).forEach(function(el){el.classList.add('depth-layer');els.push([el,pair[1]]);});});
   var glow=document.createElement('div');
