@@ -2443,7 +2443,7 @@ body{background:transparent!important;animation:none!important}
 body .hero{background:transparent!important}
 body .competencies,body .learning,body .contact,body .manoj-contact,body .manoj-contact{background:rgba(248,246,241,.14)!important;animation:none!important}
 body .skills,body .engagement{background:rgba(236,234,230,.22)!important;animation:none!important}
-body .about,body .projects,body footer{background:rgba(9,9,15,.86)!important;animation:none!important}
+body .about,body .projects,body footer{background:rgba(9,9,15,.30)!important;animation:none!important}
 </style>
 <style>body section.manoj-contact#contact,body section.manoj-contact#developer-hub{background:rgba(248,246,241,.14)!important}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2653,7 +2653,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>
 /* Cursor 3D depth */
-body{perspective:1200px}
+
 .depth-layer{will-change:transform;transition:transform .25s ease-out}
 </style>
 <script>
@@ -2673,7 +2673,7 @@ body{perspective:1200px}
     cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
     els.forEach(function(pair){
       var d=pair[1];
-      pair[0].style.transform='translate3d('+(-cx*d)+'px,'+(-cy*d*.7)+'px,0) rotateY('+(cx*d*.18)+'deg) rotateX('+(-cy*d*.18)+'deg)';
+      pair[0].style.transform='perspective(1200px) translate3d('+(-cx*d)+'px,'+(-cy*d*.7)+'px,0) rotateY('+(cx*d*.18)+'deg) rotateX('+(-cy*d*.18)+'deg)';
     });
     requestAnimationFrame(anim);
   })();
