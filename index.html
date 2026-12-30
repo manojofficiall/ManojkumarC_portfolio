@@ -2658,11 +2658,11 @@ body{perspective:1200px}
 </style>
 <script>
 (function(){
-  var layers=[['.hero-photo-wrap',26],['.hero h1',14],['.section-label',8],['.project-card',10],['.skill-card',10],['.glass-card',8]];
+  var layers=[['.hero-photo',26],['.hero-title',14],['.section-small',8],['.about-text',8],['.competency-card',12],['.skill-card',12],['.project',10],['.learning-item',10],['.engagement-grid > *',10],['.hub-card',14],['.manoj-contact-title',14],['.manoj-contact-description',8]];
   var els=[];
   layers.forEach(function(pair){document.querySelectorAll(pair[0]).forEach(function(el){el.classList.add('depth-layer');els.push([el,pair[1]]);});});
   var glow=document.createElement('div');
-  glow.style.cssText='position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(147,227,44,.20),rgba(34,211,238,.10) 45%,transparent 70%);transform:translate(-50%,-50%);transition:left .3s ease-out,top .3s ease-out';
+  glow.style.cssText='position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(147,227,44,.20),rgba(34,211,238,.10) 45%,transparent 70%);transform:translate(-50%,-50%);transition:left .3s ease-out,top .3s ease-out';
   document.body.appendChild(glow);
   var tx=0,ty=0,cx=0,cy=0;
   window.addEventListener('mousemove',function(e){
