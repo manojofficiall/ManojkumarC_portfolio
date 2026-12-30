@@ -2650,5 +2650,34 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
+<style>
+/* Cursor 3D depth */
+body{perspective:1200px}
+.depth-layer{will-change:transform;transition:transform .25s ease-out}
+</style>
+<script>
+(function(){
+  var layers=[['.hero-photo-wrap',26],['.hero h1',14],['.section-label',8],['.project-card',10],['.skill-card',10],['.glass-card',8]];
+  var els=[];
+  layers.forEach(function(pair){document.querySelectorAll(pair[0]).forEach(function(el){el.classList.add('depth-layer');els.push([el,pair[1]]);});});
+  var glow=document.createElement('div');
+  glow.style.cssText='position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(147,227,44,.20),rgba(34,211,238,.10) 45%,transparent 70%);transform:translate(-50%,-50%);transition:left .3s ease-out,top .3s ease-out';
+  document.body.appendChild(glow);
+  var tx=0,ty=0,cx=0,cy=0;
+  window.addEventListener('mousemove',function(e){
+    tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2;
+    glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px';
+  });
+  (function anim(){
+    cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
+    els.forEach(function(pair){
+      var d=pair[1];
+      pair[0].style.transform='translate3d('+(-cx*d)+'px,'+(-cy*d*.7)+'px,0) rotateY('+(cx*d*.18)+'deg) rotateX('+(-cy*d*.18)+'deg)';
+    });
+    requestAnimationFrame(anim);
+  })();
+})();
+</script>
 </body>
 </html>
