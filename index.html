@@ -2679,5 +2679,27 @@ body{perspective:1200px}
   })();
 })();
 </script>
+
+<style>#bg3d-canvas{position:fixed;inset:0;pointer-events:none;z-index:55}</style>
+<script>
+(function(){
+  var c=document.createElement('canvas');c.id='bg3d-canvas';document.body.appendChild(c);
+  var x=c.getContext('2d'),W,H,pts=[],mx=0,my=0;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+    pts=[];for(var i=0;i<90;i++)pts.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.7,r:1+Math.random()*2.2});}
+  size();addEventListener('resize',size);
+  addEventListener('mousemove',function(e){mx=(e.clientX/W-.5)*2;my=(e.clientY/H-.5)*2;});
+  (function draw(){
+    x.clearRect(0,0,W,H);
+    pts.forEach(function(p,i){
+      p.y-=p.z*.25; if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+      var px=p.x-mx*30*p.z, py=p.y-my*20*p.z;
+      x.beginPath();x.arc(px,py,p.r,0,7);
+      x.fillStyle=i%3?'rgba(147,227,44,'+(.25*p.z)+')':'rgba(34,211,238,'+(.3*p.z)+')';x.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
 </body>
 </html>
