@@ -1809,7 +1809,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <div class="right-nav">
         <a href="#">INDIA </a>
-        <a href="#">ENGLISH</a>
+        <span class="lang-wrap"><button type="button" class="lang-btn" id="langBtn">ENGLISH ▾</button><span class="lang-menu" id="langMenu"><button type="button" data-lang="en">English</button><button type="button" data-lang="ta">தமிழ்</button></span></span>
 
         <a href="mailto:manojkumar332629@gmail.com" class="contact-btn">
             Contact Me
@@ -2550,5 +2550,109 @@ addEventListener('pointermove',move);addEventListener('pointerdown',move);
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(1200px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`});
 c.addEventListener('pointerleave',()=>c.style.transform='')})();
 </script>
+<style>
+.lang-wrap{position:relative}
+.lang-btn{background:none;border:0;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;color:#444;padding:0}
+.lang-btn:hover{color:#93e32c}
+.lang-menu{position:absolute;top:calc(100% + 12px);right:0;background:#111;border-radius:12px;padding:8px;min-width:140px;display:none;box-shadow:0 18px 44px rgba(0,0,0,.28);z-index:99}
+.lang-menu.open{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:14px;padding:10px 12px;border-radius:8px;cursor:pointer}
+.lang-menu button:hover{background:rgba(255,255,255,.12)}
+</style>
+<script>
+(function(){
+var TA={
+"Manojkumar C | Full-Stack Developer & AI/ML Enthusiast":"மனோஜ்குமார் C | ஃபுல்-ஸ்டாக் டெவலப்பர் & AI/ML ஆர்வலர்",
+"Projects":"புராஜெக்ட்ஸ்","Skills":"திறன்கள்","About":"என்னைப் பற்றி","Developer Hub":"டெவலப்பர் ஹப்","Contact":"தொடர்பு",
+"INDIA":"இந்தியா","Contact Me":"என்னைத் தொடர்பு கொள்ளுங்கள்",
+"FULL-STACK":"ஃபுல்-ஸ்டாக்","AI/ML DEVELOPER":"AI/ML டெவலப்பர்",
+"View my projects":"என் புராஜெக்ட்ஸைப் பாருங்கள்","Let's connect":"இணைவோம்",
+"ABOUT ME":"என்னைப் பற்றி","Building scalable":"விரிவாக்கக்கூடிய","digital solutions.":"டிஜிட்டல் தீர்வுகளை உருவாக்குகிறேன்.",
+"I am a dedicated Computer Science student passionate about developing scalable web applications and AI-driven solutions. I enjoy transforming complex ideas and business requirements into intuitive, user-focused software.":"நான் விரிவாக்கக்கூடிய வலைப் பயன்பாடுகளையும் AI அடிப்படையிலான தீர்வுகளையும் உருவாக்குவதில் ஆர்வம் கொண்ட கணினி அறிவியல் மாணவன். சிக்கலான யோசனைகளையும் வணிகத் தேவைகளையும் எளிமையான, பயனரை மையமாகக் கொண்ட மென்பொருளாக மாற்றுவது எனக்குப் பிடிக்கும்.",
+"My current focus is on advancing my knowledge in machine learning while building high-performance full-stack applications using modern development technologies.":"நவீன தொழில்நுட்பங்களைப் பயன்படுத்தி உயர் செயல்திறன் கொண்ட ஃபுல்-ஸ்டாக் பயன்பாடுகளை உருவாக்குவதோடு, இயந்திரக் கற்றலில் என் அறிவை மேம்படுத்துவதே என் தற்போதைய கவனம்.",
+"CORE COMPETENCIES":"முக்கியத் திறன்கள்","Full-Stack Development":"ஃபுல்-ஸ்டாக் மேம்பாடு",
+"JavaScript, HTML5, CSS3, responsive design and modern web application development.":"JavaScript, HTML5, CSS3, ரெஸ்பான்சிவ் டிசைன் மற்றும் நவீன வலைப் பயன்பாட்டு மேம்பாடு.",
+"Backend & Data Science":"பேக்கெண்ட் & தரவு அறிவியல்",
+"Python, machine learning, data analysis and backend application development.":"Python, இயந்திரக் கற்றல், தரவுப் பகுப்பாய்வு மற்றும் பேக்கெண்ட் பயன்பாட்டு மேம்பாடு.",
+"Tools & Platforms":"கருவிகள் & தளங்கள்",
+"Git, GitHub, REST APIs, version control and development workflows.":"Git, GitHub, REST APIs, வெர்ஷன் கண்ட்ரோல் மற்றும் மேம்பாட்டுப் பணிமுறைகள்.",
+"Software Development":"மென்பொருள் மேம்பாடு",
+"System design, database management, problem-solving and software engineering.":"சிஸ்டம் டிசைன், தரவுத்தள மேலாண்மை, சிக்கல் தீர்வு மற்றும் மென்பொருள் பொறியியல்.",
+"TECHNICAL STACK":"தொழில்நுட்பத் தொகுப்பு","Tools I":"நான் பயன்படுத்தும்","work with.":"கருவிகள்.",
+"Frontend":"ஃப்ரண்டெண்ட்","Responsive Design":"ரெஸ்பான்சிவ் டிசைன்","Backend":"பேக்கெண்ட்","Machine Learning":"இயந்திரக் கற்றல்","Tools":"கருவிகள்",
+"SELECTED WORK":"தேர்ந்தெடுக்கப்பட்ட பணிகள்","Featured":"சிறப்பு","Projects.":"புராஜெக்ட்ஸ்.",
+"AI Railway Assistant":"AI ரயில்வே உதவியாளர்",
+"AI-powered railway assistant integrating train updates, booking support, seat availability and intelligent chatbot assistance.":"ரயில் தகவல்கள், முன்பதிவு உதவி, இருக்கை கிடைக்கும் நிலை மற்றும் அறிவார்ந்த சாட்பாட் உதவியை ஒருங்கிணைக்கும் AI ரயில்வே உதவியாளர்.",
+"Python · AI · Web":"Python · AI · வலை",
+"Smart Study Exam Prep Assistant":"ஸ்மார்ட் ஸ்டடி தேர்வுத் தயாரிப்பு உதவியாளர்",
+"AI-based learning platform providing personalized study plans, practice quizzes, progress tracking and intelligent exam preparation support.":"தனிப்பட்ட படிப்புத் திட்டங்கள், பயிற்சி வினாடி வினாக்கள், முன்னேற்றக் கண்காணிப்பு மற்றும் அறிவார்ந்த தேர்வுத் தயாரிப்பு உதவியை வழங்கும் AI கற்றல் தளம்.",
+"Python · ML · Data Analysis":"Python · ML · தரவுப் பகுப்பாய்வு",
+"Campus Placement Training Tracksheet":"வளாக வேலைவாய்ப்புப் பயிற்சி கண்காணிப்பு",
+"Centralized platform for tracking student training, aptitude performance, interview readiness and placement activities.":"மாணவர் பயிற்சி, திறன் செயல்திறன், நேர்காணல் தயார்நிலை மற்றும் வேலைவாய்ப்பு நடவடிக்கைகளைக் கண்காணிக்கும் மையப்படுத்தப்பட்ட தளம்.",
+"JavaScript · Web Development":"JavaScript · வலை மேம்பாடு",
+"Personal Portfolio":"தனிப்பட்ட போர்ட்ஃபோலியோ",
+"Professional portfolio website showcasing my projects, technical skills, development journey and experience.":"என் புராஜெக்ட்ஸ், தொழில்நுட்பத் திறன்கள், மேம்பாட்டுப் பயணம் மற்றும் அனுபவத்தைக் காட்டும் தொழில்முறை போர்ட்ஃபோலியோ இணையதளம்.",
+"HTML · CSS · Web Design":"HTML · CSS · வலை வடிவமைப்பு",
+"AI Plant Leaf Disease Detection":"AI தாவர இலை நோய் கண்டறிதல்",
+"AI-powered plant disease detection system that analyzes tomato and potato leaves using deep neural networks, provides disease predictions with confidence scores, and delivers treatment and prevention recommendations.":"ஆழ்ந்த நரம்பியல் வலையமைப்புகளைப் பயன்படுத்தி தக்காளி மற்றும் உருளைக்கிழங்கு இலைகளைப் பகுப்பாய்வு செய்து, நோய் கணிப்புகளையும் சிகிச்சை மற்றும் தடுப்புப் பரிந்துரைகளையும் வழங்கும் AI தாவர நோய் கண்டறிதல் அமைப்பு.",
+"CURRENT LEARNING PATH":"தற்போதைய கற்றல் பாதை","Always":"எப்போதும்","learning.":"கற்றுக்கொண்டே இருக்கிறேன்.",
+"Advanced Machine Learning":"மேம்பட்ட இயந்திரக் கற்றல்",
+"Exploring advanced machine learning and deep learning applications.":"மேம்பட்ட இயந்திரக் கற்றல் மற்றும் ஆழ்ந்த கற்றல் பயன்பாடுகளை ஆராய்கிறேன்.",
+"Learning modern JavaScript frameworks and advanced development practices.":"நவீன JavaScript கட்டமைப்புகளையும் மேம்பட்ட மேம்பாட்டு நடைமுறைகளையும் கற்றுக்கொள்கிறேன்.",
+"Cloud & Scalable Systems":"கிளவுட் & விரிவாக்கக்கூடிய அமைப்புகள்",
+"Exploring cloud deployment and scalable software architecture.":"கிளவுட் வெளியீடு மற்றும் விரிவாக்கக்கூடிய மென்பொருள் கட்டமைப்பை ஆராய்கிறேன்.",
+"Software Engineering":"மென்பொருள் பொறியியல்",
+"Improving knowledge of design patterns, engineering practices and system design.":"டிசைன் பேட்டர்ன்கள், பொறியியல் நடைமுறைகள் மற்றும் சிஸ்டம் டிசைன் பற்றிய அறிவை மேம்படுத்துகிறேன்.",
+"PROFESSIONAL ENGAGEMENT":"தொழில்முறை ஈடுபாடு","Let's create":"சிறப்பான ஒன்றை","something great.":"உருவாக்குவோம்.",
+"I am actively seeking opportunities to contribute to innovative projects and collaborate with experienced professionals.":"புதுமையான புராஜெக்ட்ஸில் பங்களிக்கவும் அனுபவம் வாய்ந்த நிபுணர்களுடன் இணைந்து பணியாற்றவும் வாய்ப்புகளைத் தேடுகிறேன்.",
+"Internships":"இன்டர்ன்ஷிப்கள்","Open to internship and full-time opportunities.":"இன்டர்ன்ஷிப் மற்றும் முழுநேர வாய்ப்புகளுக்குத் தயார்.",
+"Collaboration":"இணைந்து பணியாற்றுதல்","Interested in technical collaborations and open-source contributions.":"தொழில்நுட்ப இணைப்பணிகளிலும் ஓபன்-சோர்ஸ் பங்களிப்புகளிலும் ஆர்வம்.",
+"Mentorship":"வழிகாட்டுதல்","Open to mentorship, networking and knowledge-sharing opportunities.":"வழிகாட்டுதல், தொடர்புகள் மற்றும் அறிவுப் பகிர்வு வாய்ப்புகளுக்குத் தயார்.",
+">_ DEVELOPER HUB":">_ டெவலப்பர் ஹப்","Enter my":"என்","3D world.":"3D உலகிற்குள் நுழையுங்கள்.",
+"An interactive space beyond this page.":"இந்தப் பக்கத்திற்கு அப்பால் ஒரு ஊடாடும் இடம்.","OPEN PORTAL ↗":"போர்ட்டலைத் திற ↗",
+"HAVE A PROJECT IN MIND?":"மனதில் ஒரு புராஜெக்ட் இருக்கா?","LET'S":"இணை","CONNECT":"வோம்",
+"I'm always excited to connect with new people, explore opportunities, collaborate on projects and learn new technologies.":"புதியவர்களுடன் இணைவதிலும், வாய்ப்புகளை ஆராய்வதிலும், புராஜெக்ட்ஸில் இணைந்து பணியாற்றுவதிலும், புதிய தொழில்நுட்பங்களைக் கற்றுக்கொள்வதிலும் நான் எப்போதும் உற்சாகமாக இருக்கிறேன்.",
+"LET'S TALK":"பேசுவோம்","GOT A SUGGESTION?":"கருத்து இருக்கா?",
+"SUGGESTIONS ↗":"கருத்துகள் ↗","EMAIL ↗":"மின்னஞ்சல் ↗",
+"© 2026 Manojkumar C.":"© 2026 மனோஜ்குமார் C.","BACK TO TOP ↑":"மேலே செல் ↑"
+};
+var nodes=[];
+function collect(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    var p=n.parentElement;
+    if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'))return NodeFilter.FILTER_REJECT;
+    if(p&&p.closest('.lang-wrap'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var n;while(n=w.nextNode())nodes.push({node:n,orig:n.nodeValue});
+}
+function apply(lang){
+  if(!nodes.length)collect();
+  nodes.forEach(function(it){
+    if(lang==='ta'){
+      var key=it.orig.replace(/\s+/g,' ').trim();
+      if(TA[key])it.node.nodeValue=it.orig.replace(it.orig.trim(),TA[key]);
+    }else{it.node.nodeValue=it.orig;}
+  });
+  document.title=(lang==='ta'&&TA[document.title])?TA[document.title]:document.title;
+  document.documentElement.lang=(lang==='ta')?'ta':'en';
+  var btn=document.getElementById('langBtn');
+  if(btn)btn.textContent=(lang==='ta'?'தமிழ் ▾':'ENGLISH ▾');
+  try{localStorage.setItem('portfolio-lang',lang)}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('langBtn'),menu=document.getElementById('langMenu');
+  if(!btn||!menu)return;
+  btn.addEventListener('click',function(e){e.stopPropagation();menu.classList.toggle('open')});
+  document.addEventListener('click',function(){menu.classList.remove('open')});
+  menu.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.dataset.lang);menu.classList.remove('open')});
+  });
+  var saved='en';try{saved=localStorage.getItem('portfolio-lang')||'en'}catch(e){}
+  if(saved==='ta')apply('ta');
+});
+})();
+</script>
+
 </body>
 </html>
